@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixora Mobile | Phone Repairs Nottingham</title>
+<style>
+:root {
+  --navy:#101b2b;
+  --teal:#20c6b3;
+  --light:#f4f8fb;
+  --white:#fff;
+  --muted:#64748b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#182638;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:25px;font-weight:bold;color:var(--teal)}
+nav a {
+  color:white;text-decoration:none;
+  margin:0 9px;font-size:14px;
+}
+button,.btn {
+  background:var(--teal);
+  border:0;padding:13px 19px;
+  border-radius:9px;font-weight:bold;
+  cursor:pointer;color:#082b2b;
+  text-decoration:none;
+}
+.hero {
+  background:linear-gradient(120deg,#101b2b,#24495b);
+  color:white;padding:85px 7%;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:35px;
+}
+.hero h1 {font-size:48px;line-height:1.1}
+.hero h1 span {color:var(--teal)}
+.hero p {line-height:1.8;color:#d0dce8}
+.phone {
+  font-size:150px;text-align:center;
+  background:#ffffff14;border-radius:30px;
+  padding:35px;
+}
+section {padding:65px 7%}
+.heading {text-align:center;margin-bottom:35px}
+.heading h2 {font-size:32px}
+.heading p {color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card {
+  background:white;padding:25px;
+  border-radius:17px;
+  box-shadow:0 8px 30px #12263b0d;
+}
+.card .icon {font-size:40px}
+.card h3 {margin-bottom:8px}
+.card p {color:var(--muted);line-height:1.6}
+.price {color:#078d7e;font-weight:bold;font-size:19px}
+.shop {background:white}
+form {
+  max-width:650px;margin:auto;
+  background:white;padding:30px;
+  border-radius:18px;
+}
+input,select,textarea {
+  width:100%;padding:13px;
+  margin:8px 0 17px;
+  border:1px solid #dbe3eb;
+  border-radius:8px;
+}
+textarea {min-height:100px}
+label {font-weight:bold;font-size:14px}
+.admin {
+  display:none;background:#eaf1f6;
+  padding:35px 7%;
+}
+.adminbox {
+  background:white;padding:25px;
+  border-radius:15px;margin-bottom:20px;
+}
+.adminitem {
+  padding:12px;border-bottom:1px solid #ddd;
+  display:flex;justify-content:space-between;
+  gap:12px;align-items:center;
+}
+footer {
+  background:var(--navy);
+  color:white;text-align:center;
+  padding:35px 15px;line-height:1.8;
+}
+footer a {color:var(--teal)}
+@media(max-width:700px) {
+ .hero {grid-template-columns:1fr;padding:55px 7%}
+ .hero h1 {font-size:36px}
+ .phone {font-size:90px}
+ nav {width:100%;line-height:2.5}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ FIXORA MOBILE</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#repairs">Repairs</a>
+  <a href="#shop">Shop</a>
+  <a href="#booking">Booking</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <button onclick="adminLogin()">Admin</button>
+</header>
+
+<div class="hero" id="home">
+ <div>
+  <h1>Expert Phone Repairs.<br><span>Made Simple.</span></h1>
+  <p>
+   Welcome to Fixora Mobile. Your online phone repair
+   service in Nottingham. Request repairs, enquire about
+   accessories and get help with your mobile device.
+  </p>
+  <a class="btn" href="#booking">Book a Repair</a>
+  <a class="btn" href="#repairs">Our Services</a>
+ </div>
+ <div class="phone">📱</div>
+</div>
+
+<section id="repairs">
+ <div class="heading">
+  <h2>Our Repair Services</h2>
+  <p>Professional mobile repair enquiries in Nottingham.</p>
+ </div>
+ <div class="grid" id="services"></div>
+</section>
+
+<section class="shop" id="shop">
+ <div class="heading">
+  <h2>Mobile Accessories</h2>
+  <p>Browse our available accessories.</p>
+ </div>
+ <div class="grid" id="products"></div>
+</section>
+
+<section id="booking">
+ <div class="heading">
+  <h2>Book Your Phone Repair</h2>
+  <p>Tell us about your phone and the problem.</p>
+ </div>
+ <form id="bookingForm">
+  <label>Full name</label>
+  <input name="name" required placeholder="Your name">
+  <label>Phone number</label>
+  <input name="phone" required type="tel">
+  <label>Email address</label>
+  <input name="email" type="email">
+  <label>Phone brand</label>
+  <select name="brand" required>
+   <option value="">Select brand</option>
+   <option>Apple iPhone</option>
+   <option>Samsung</option>
+   <option>Google Pixel</option>
+   <option>Huawei</option>
+   <option>Motorola</option>
+   <option>Other</option>
+  </select>
+  <label>Phone model</label>
+  <input name="model" required placeholder="e.g. iPhone 15">
+  <label>Repair required</label>
+  <select name="repair" required>
+   <option value="">Select repair</option>
+   <option>Screen replacement</option>
+   <option>Battery replacement</option>
+   <option>Charging port</option>
+   <option>Camera repair</option>
+   <option>Water damage</option>
+   <option>Other</option>
+  </select>
+  <label>Describe the problem</label>
+  <textarea name="details" required></textarea>
+  <label>
+   <input type="checkbox" required style="width:auto">
+   I agree to be contacted about this enquiry.
+  </label>
+  <button type="submit">Submit Repair Request</button>
+ </form>
+</section>
+
+<section id="tracking">
+ <div class="heading">
+  <h2>Track Your Repair</h2>
+  <p>Enter your repair reference number.</p>
+  <input id="reference" placeholder="Repair reference">
+  <button onclick="trackRepair()">Track Repair</button>
+  <div id="trackingResult"></div>
+ </div>
+</section>
+
+<section class="admin" id="admin">
+ <h2>Fixora Admin Dashboard</h2>
+ <div class="adminbox">
+  <h3>Add New Product</h3>
+  <input id="productName" placeholder="Product name">
+  <input id="productPrice" type="number" placeholder="Price">
+  <input id="productIcon" placeholder="Emoji e.g. 📱">
+  <button onclick="addProduct()">Add Product</button>
+ </div>
+ <div class="adminbox">
+  <h3>Manage Products</h3>
+  <div id="adminProducts"></div>
+ </div>
+ <div class="adminbox">
+  <h3>Manage Repair Services</h3>
+  <input id="serviceName" placeholder="New repair service">
+  <input id="servicePrice" placeholder="Starting price">
+  <button onclick="addService()">Add Service</button>
+  <div id="adminServices"></div>
+ </div>
+ <div class="adminbox">
+  <h3>Customer Repair Requests</h3>
+  <div id="adminBookings"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="heading">
+  <h2>Contact Fixora Mobile</h2>
+  <p>Online phone repair enquiries in Nottingham, UK.</p>
+  <p>Email: <span id="contactEmail">Add your business email</span></p>
+  <p>Phone: <span id="contactPhone">Add your business phone</span></p>
+ </div>
+</section>
+
+<footer>
+ <h2>✦ FIXORA MOBILE</h2>
+ <p>Phone Repairs | Accessories | Mobile Care</p>
+ <p>Nottingham, United Kingdom</p>
+ <p>© 2026 Fixora Mobile. All rights reserved.</p>
+</footer>
+
+<script>
+const ADMIN_PASSWORD = "Fixora2026!";
+
+let products = JSON.parse(
+ localStorage.getItem("fixora_products") || "null"
+) || [
+ {id:1,name:"Phone Case",price:12.99,icon:"📱"},
+ {id:2,name:"Screen Protector",price:8.99,icon:"🛡️"},
+ {id:3,name:"USB-C Cable",price:7.99,icon:"🔌"},
+ {id:4,name:"Fast Charger",price:14.99,icon:"⚡"}
+];
+
+let services = JSON.parse(
+ localStorage.getItem("fixora_services") || "null"
+) || [
+ {id:1,name:"Screen Replacement",price:"From £49",icon:"📱"},
+ {id:2,name:"Battery Replacement",price:"From £39",icon:"🔋"},
+ {id:3,name:"Charging Port Repair",price:"From £35",icon:"🔌"},
+ {id:4,name:"Camera Repair",price:"Request a quote",icon:"📷"},
+ {id:5,name:"Water Damage",price:"Request a quote",icon:"💧"},
+ {id:6,name:"Speaker Repair",price:"Request a quote",icon:"🔊"}
+];
+
+let bookings = JSON.parse(
+ localStorage.getItem("fixora_bookings") || "[]"
+);
+
+function save() {
+ localStorage.setItem("fixora_products",JSON.stringify(products));
+ localStorage.setItem("fixora_services",JSON.stringify(services));
+ localStorage.setItem("fixora_bookings",JSON.stringify(bookings));
+}
+
+function render() {
+ document.getElementById("services").innerHTML =
+ services.map(s=>`
+ <div class="card">
+  <div class="icon">${escapeHTML(s.icon)}</div>
+  <h3>${escapeHTML(s.name)}</h3>
+  <p>Contact Fixora Mobile for availability and a repair quote.</p>
+  <div class="price">${escapeHTML(s.price)}</div>
+ </div>`).join("");
+
+ document.getElementById("products").innerHTML =
+ products.map(p=>`
+ <div class="card">
+  <div class="icon">${escapeHTML(p.icon)}</div>
+  <h3>${escapeHTML(p.name)}</h3>
+  <div class="price">£${Number(p.price).toFixed(2)}</div>
+  <button onclick="enquire('${escapeJS(p.name)}')">Enquire</button>
+ </div>`).join("");
+
+ renderAdmin();
+}
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function escapeJS(value) {
+ return String(value).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+function enquire(name) {
+ document.querySelector("#booking").scrollIntoView();
+ document.querySelector('[name="details"]').value =
+ "I am interested in "+name;
+}
+
+function addProduct() {
+ let name=document.getElementById("productName").value.trim();
+ let price=document.getElementById("productPrice").value;
+ let icon=document.getElementById("productIcon").value || "📦";
+ if(!name || price==="" || Number(price)<0) {
+  alert("Enter a product name and valid price");
+  return;
+ }
+ products.push({id:Date.now(),name,price:Number(price),icon});
+ save();render();
+ document.getElementById("productName").value="";
+ document.getElementById("productPrice").value="";
+ document.getElementById("productIcon").value="";
+}
+
+function deleteProduct(id) {
+ if(confirm("Remove this product?")) {
+  products=products.filter(p=>p.id!==id);
+  save();render();
+ }
+}
+
+function addService() {
+ let name=document.getElementById("serviceName").value.trim();
+ let price=document.getElementById("servicePrice").value.trim();
+ if(!name || !price) return alert("Enter service and price");
+ services.push({id:Date.now(),name,price,icon:"🔧"});
+ save();render();
+ document.getElementById("serviceName").value="";
+ document.getElementById("servicePrice").value="";
+}
+
+function deleteService(id) {
+ if(confirm("Remove this service?")) {
+  services=services.filter(s=>s.id!==id);
+  save();render();
+ }
+}
+
+function renderAdmin() {
+ document.getElementById("adminProducts").innerHTML =
+ products.map(p=>`
+ <div class="adminitem">
+ ${escapeHTML(p.name)} - £${Number(p.price).toFixed(2)}
+ <button onclick="deleteProduct(${p.id})">Delete</button>
+ </div>`).join("");
+
+ document.getElementById("adminServices").innerHTML =
+ services.map(s=>`
+ <div class="adminitem">
+ ${escapeHTML(s.name)} - ${escapeHTML(s.price)}
+ <button onclick="deleteService(${s.id})">Delete</button>
+ </div>`).join("");
+
+ document.getElementById("adminBookings").innerHTML =
+ bookings.map(b=>`
+ <div class="adminitem">
+ <div>
+ <b>${escapeHTML(b.reference)} - ${escapeHTML(b.name)}</b><br>
+ ${escapeHTML(b.brand)} ${escapeHTML(b.model)}<br>
+ ${escapeHTML(b.repair)}<br>
+ ${escapeHTML(b.phone)} · ${escapeHTML(b.status)}
+ </div>
+ <select onchange="updateBooking('${escapeJS(b.reference)}',this.value)">
+ ${["Received","Quote sent","Approved","In repair","Ready for collection","Completed","Cancelled"].map(status=>
+ `<option ${b.status===status?"selected":""}>${status}</option>`).join("")}
+ </select>
+ </div>`).join("") || "No bookings yet.";
+}
+
+function adminLogin() {
+ let password=prompt("Enter admin password");
+ if(password!==ADMIN_PASSWORD) {
+  alert("Incorrect password");
+  return;
+ }
+ document.getElementById("admin").style.display="block";
+ document.getElementById("admin").scrollIntoView();
+}
+
+function updateBooking(reference,status) {
+ let booking=bookings.find(b=>b.reference===reference);
+ if(booking) {
+  booking.status=status;
+  save();renderAdmin();
+ }
+}
+
+document.getElementById("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ let data=Object.fromEntries(new FormData(e.target).entries());
+ data.reference="FM-"+Date.now().toString().slice(-7);
+ data.status="Received";
+ bookings.unshift(data);
+ save();renderAdmin();
+ alert("Request received. Your reference is "+data.reference);
+ e.target.reset();
+});
+
+function trackRepair() {
+ let ref=document.getElementById("reference").value.trim().toUpperCase();
+ let booking=bookings.find(b=>b.reference.toUpperCase()===ref);
+ document.getElementById("trackingResult").textContent =
+ booking ? "Repair status: "+booking.status : "Reference not found.";
+}
+
+render();
+</script>
+</body>
+</html>
